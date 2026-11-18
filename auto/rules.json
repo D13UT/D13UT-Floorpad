@@ -460,6 +460,41 @@
   "013-10-4263": {
    "v": "Sae-A",
    "note": "11월 Floorpad 라벨 VN1989790 (2026-11-06)"
+  },
+  "013-13-2500": {
+   "p": "Women's Wide Leg Sweatpants",
+   "exclude": true,
+   "note": "사용자 확인: 스웨터류 제외 (새 DPCI, 2026-11-18)"
+  },
+  "013-13-2942": {
+   "p": "Women's High-Rise Straight Leg Knit Pants",
+   "exclude": true,
+   "note": "사용자 확인: 스웨터류 제외 (새 DPCI, 2026-11-18)"
+  },
+  "013-00-0997": {
+   "p": "Women's Long Sleeve Heritage Crewneck T-Shirt",
+   "v": "Apparel Links",
+   "note": "11월 Floorpad 라벨 VN2002767 (0965) — T.com 같은 스타일 확인 (2026-11-18)"
+  },
+  "013-00-0965": {
+   "p": "Women's Long Sleeve Heritage Crewneck T-Shirt",
+   "v": "Apparel Links",
+   "note": "11월 Floorpad 라벨 VN2002767 (0965) — T.com 같은 스타일 확인 (2026-11-18)"
+  },
+  "013-00-0674": {
+   "p": "Women's Long Sleeve Heritage Crewneck T-Shirt",
+   "v": "Apparel Links",
+   "note": "11월 Floorpad 라벨 VN2002767 (0965) — T.com 같은 스타일 확인 (2026-11-18)"
+  },
+  "013-00-1049": {
+   "p": "Women's Long Sleeve Heritage Crewneck T-Shirt",
+   "v": "Apparel Links",
+   "note": "11월 Floorpad 라벨 VN2002767 (0965) — T.com 같은 스타일 확인 (2026-11-18)"
+  },
+  "013-00-0968": {
+   "p": "Women's Long Sleeve Heritage Crewneck T-Shirt",
+   "v": "Apparel Links",
+   "note": "11월 Floorpad 라벨 VN2002767 (0965) — T.com 같은 스타일 확인 (2026-11-18)"
   }
  },
  "same_style": "상품명(Women's·기호·띄어쓰기 무시)이 같고 DPCI 앞 5자리(부서+클래스)가 같을 때만 같은 스타일. Vendor가 다르면 별개. DPCI만 같은 경우는 연결하지 않음. Top↔Bottom 연결 금지."

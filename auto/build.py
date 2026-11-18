@@ -92,12 +92,14 @@ def program(title, dpci, c):
     return "CL" if has(t, ["long sleeve"]) else "CS"
 
 # ---------- 수집 행 → 스타일 ----------
+EXCL_KEYS = {(nm(o["p"]), d5(d)) for d, o in OV.items() if o.get("exclude") and o.get("p")}
 seen, kept, dropped = set(), [], []
 for row in raw:
     tcin, dpci, title, itype, fab, mat, reg, guest, clr = row[:9]
     if not dpci or not dpci.startswith(RU["dpci_prefix"]) or (tcin, dpci) in seen: continue
     seen.add((tcin, dpci))
     o = OV.get(dpci, {})
+    if not o and (nm(title), d5(dpci)) in EXCL_KEYS: o = {"exclude": True}  # 사용자 제외 스타일의 새 컬러 DPCI
     ok, why = is_knit(title, itype, fab, mat)
     if o.get("exclude"): ok, why = False, "사용자 제외"
     if o.get("keep"): ok = True
