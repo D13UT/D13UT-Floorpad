@@ -165,6 +165,14 @@ for key, vs in groups.items():
     if not base: review.append(f'{it["p"]} ({d}) → {({"CT":"Core Tank","CS":"Core SS","CL":"Core LS","FT":"Fashion Top","L":"Leisure"})[s]} 자동 분류')
     items.append(it)
 
+# 매장 전용(Floorpad 에서만 확인, T.com 미게재) 스타일은 같은 달 갱신 때 유지
+if same_month:
+    _ck = {(nm(x["p"]), d5(x["d"])) for x in items}
+    _cd = {v["d"] for vs in groups.values() for v in vs}
+    for x in same_month["items"]:
+        if x.get("fpo") and (nm(x["p"]), d5(x.get("d"))) not in _ck and x.get("d") not in _cd:
+            items.append(copy.deepcopy(x))
+
 ord_ = lambda x: ("KLD".index("K" if x["s"] in ("CT","CS","CL","FT") else "L"), "TBD".index(x["c"]), ["CT","CS","CL","FT","L"].index(x["s"]) if x["s"] in ["CT","CS","CL","FT","L"] else 9, x["p"])
 items.sort(key=ord_)
 
@@ -179,7 +187,7 @@ fresh = [x for x in items if x.get("t") == "n" and (nm(x["p"]), d5(x["d"])) not 
 last = prev_rounds[-1] if prev_rounds else None
 cur_keys = {(nm(x["p"]), d5(x["d"])) for x in items}
 _dk = set()
-drop = [{k: x.get(k) for k in ("p", "d", "c", "v", "r") if x.get(k) is not None} for x in (last["items"] if last else []) if (nm(x["p"]), d5(x.get("d"))) not in cur_keys and not (vk(x) in _dk or _dk.add(vk(x)))]
+drop = [{k: x.get(k) for k in ("p", "d", "c", "v", "r") if x.get(k) is not None} for x in (last["items"] if last else []) if not x.get("fpo") and (nm(x["p"]), d5(x.get("d"))) not in cur_keys and not (vk(x) in _dk or _dk.add(vk(x)))]
 
 rnd = {"id": RID, "base": False,
        "cmp": f'{last["id"] if last else "-"} 대비 · NEW=이전 전체 회차에 없던 스타일 · T.com 자동 수집({A.date}) · DPCI {RU["dpci_prefix"]} + 니트 원단 (클리어런스 포함) · 가격: T.com 정가 · Vendor: 이전 회차·사이트 수정값 승계',
@@ -192,7 +200,7 @@ else: OR.append(rnd)
 # vendors.json 의 이번 달 수정값은 key(d|p)가 같으면 페이지가 계속 적용함 → 별도 처리 불필요
 
 GK = lambda x: "K" if x["s"] in ("CT","CS","CL","FT") else "L"
-_view = copy.deepcopy(items); apply_edits(RID, _view); _view = [x for x in _view if not x.get("x")]  # 사이트 수정값 반영한 집계
+_view = copy.deepcopy(items); apply_edits(RID, _view); _view = [x for x in _view if not x.get("x") and not x.get("fpo")]  # 사이트 수정값 반영한 집계
 st = dict(id=RID, all=len(_view), nw=sum(x.get("t") == "n" for x in _view),
           k=sum(GK(x) == "K" for x in _view), kn=sum(GK(x) == "K" and x.get("t") == "n" for x in _view),
           l=sum(GK(x) == "L" for x in _view), ln=sum(GK(x) == "L" and x.get("t") == "n" for x in _view),

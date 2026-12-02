@@ -115,6 +115,8 @@ footer{text-align:center;color:var(--faint);font-size:12px;padding:8px 20px 30px
 
 // 매장 Floor Pad 실사 자료 (OneDrive PDF). 맨 위 항목이 '매장 실사 자료' 카드로 크게 표시됩니다.
 const FLOORPAD = [
+  {date:"2026-11-30", title:"UT Knits Floorpad Brooklyn — Dec. Update", type:"Knits", store:"Atlantic Terminal",
+   url:""},
   {date:"2026-11-05", title:"UT Knits Floorpad Brooklyn — Nov. Update", type:"Knits", store:"Atlantic Terminal",
    url:"https://punqk3tteitlelpi8klycela2bn-my.sharepoint.com/:b:/g/personal/cmcmahon_jd-linkc_com/IQBG3-c43PehS4sWQC-v52HCAc_XvA852Ne5BwlIn3sk3qs"},
   {date:"2026-10-01", title:"UT Knits Floorpad Brooklyn — Oct. Update", type:"Knits", store:"Atlantic Terminal",
@@ -130,7 +132,7 @@ const FLOORPAD = [
 // T.com 월별 리서치 (report.html 의 회차 id 와 같아야 합니다)
 // all=전체, nw=신규, k/kn=Knit Top 수/신규, l/ln=Leisure 수/신규, d=Dress(이전 분류), sae=Sae-A 스타일 수
 const TCOM = [
-  {id:"2026-12", all:62, nw:6, k:29, kn:1, l:33, ln:5, d:0, sae:19, auto:true},
+  {id:"2026-12", all:62, nw:6, k:29, kn:1, l:33, ln:5, d:0, sae:21, auto:true},
   {id:"2026-11", all:59, nw:1, k:29, kn:1, l:30, ln:0, d:0, sae:20, auto:true},
   {id:"2026-10", all:68, nw:20, k:32, kn:7, l:36, ln:13, d:0, sae:22, auto:true},
   {id:"2026-09", all:77, nw:31, k:45, kn:19, l:32, ln:12, d:0, sae:28},
@@ -155,12 +157,12 @@ $("heroStats").innerHTML=[
 
 // Latest store-visit document
 const F=FLOORPAD[0],doc=$("latestDoc");
-doc.href=F.url;
-doc.innerHTML=`<div class="pdf-icon">PDF</div><div class="pdf-info"><div class="pdf-title">${esc(F.title)}</div><div class="pdf-sub">매장 실사 자료 · ${F.date} · OneDrive</div></div><div class="arrow">→</div>`;
+doc.href=F.url||"report.html?r=2026-12";
+doc.innerHTML=`<div class="pdf-icon">PDF</div><div class="pdf-info"><div class="pdf-title">${esc(F.title)}</div><div class="pdf-sub">매장 실사 자료 · ${F.date} · ${F.url?"OneDrive":"OneDrive 링크 추가 예정"}</div></div><div class="arrow">→</div>`;
 
 // Floor Pad history
 $("fpTitle").textContent=`Floor Pad 업데이트 히스토리 (${FLOORPAD.length}회)`;
-$("fpList").innerHTML=FLOORPAD.map((x,i)=>`<a class="histrow" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">
+$("fpList").innerHTML=FLOORPAD.map((x,i)=>`<a class="histrow" href="${esc(x.url||"report.html?r=2026-12")}" target="_blank" rel="noopener noreferrer">
   <div class="histdate">${x.date}${latestTag(i)}</div>
   <div class="histlabel">${esc(x.title)}</div>
   <div class="badges"><span class="mb">${esc(x.store)}</span><span class="mb new">${esc(x.type)}</span><span class="mb">PDF</span></div>
