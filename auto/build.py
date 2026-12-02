@@ -200,7 +200,7 @@ else: OR.append(rnd)
 # vendors.json 의 이번 달 수정값은 key(d|p)가 같으면 페이지가 계속 적용함 → 별도 처리 불필요
 
 GK = lambda x: "K" if x["s"] in ("CT","CS","CL","FT") else "L"
-_view = copy.deepcopy(items); apply_edits(RID, _view); _view = [x for x in _view if not x.get("x") and not x.get("fpo")]  # 사이트 수정값 반영한 집계
+_view = copy.deepcopy(items); apply_edits(RID, _view); _view = [x for x in _view if not x.get("x")]  # 사이트 수정값 반영한 집계
 st = dict(id=RID, all=len(_view), nw=sum(x.get("t") == "n" for x in _view),
           k=sum(GK(x) == "K" for x in _view), kn=sum(GK(x) == "K" and x.get("t") == "n" for x in _view),
           l=sum(GK(x) == "L" for x in _view), ln=sum(GK(x) == "L" and x.get("t") == "n" for x in _view),
